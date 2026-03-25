@@ -1,0 +1,408 @@
+:root {
+    /* Themes */
+    --primary: #ff4d6d;
+    --primary-glow: rgba(255, 77, 109, 0.5);
+    --accent: #ffb3c1;
+    --text-color: #ffffff;
+    --bg-color: #0d0115;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.light-mode {
+    --text-color: #2b1d31;
+    --bg-color: #fff0f3;
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(255, 77, 109, 0.2);
+    --card-shadow: 0 8px 32px 0 rgba(255, 77, 109, 0.15);
+}
+
+.light-mode #preloader {
+    background: #fff0f3;
+}
+
+.light-mode .star {
+    background: var(--primary);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    transition: background-color 0.5s ease;
+}
+
+h1, h2, .title {
+    font-family: 'Playfair Display', serif;
+}
+
+.full-screen {
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    scroll-snap-align: start;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Glassmorphism */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--card-shadow);
+    padding: 2.5rem;
+    text-align: center;
+}
+
+/* Preloader */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0d0115;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+/* Stars & Floating Elements */
+.stars-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; transform: scale(0.8); }
+    to { opacity: 0.8; transform: scale(1.2); }
+}
+
+.floating-heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 10;
+    font-size: 24px;
+    filter: drop-shadow(0 0 5px var(--primary-glow));
+}
+
+#hearts-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Buttons */
+.glow-btn {
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 15px var(--primary-glow);
+    transition: var(--transition);
+    margin-top: 2rem;
+    font-weight: 600;
+    opacity: 1; /* Ensure visible even if GSAP fails */
+    transform: scale(1);
+}
+
+.glow-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 30px var(--primary-glow);
+}
+
+.glass-btn {
+    padding: 0.8rem 1.5rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(5px);
+    border: 1px solid var(--glass-border);
+    color: var(--text-color);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.floating-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+.message-container {
+    max-width: 800px;
+    position: relative;
+    z-index: 10;
+    margin: 2rem;
+}
+
+#nebula-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.sparkle-text {
+    background: linear-gradient(45deg, var(--primary), #ffd7e0, var(--primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 3s infinite linear;
+    background-size: 200%;
+}
+
+@keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+/* Navigation Dots */
+.nav-dots {
+    position: fixed;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 1000;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--glass-border);
+    border: 2px solid transparent;
+    transition: var(--transition);
+}
+
+.dot.active {
+    background: var(--primary);
+    transform: scale(1.3);
+}
+
+/* Theme Switcher */
+.theme-switch {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(5px);
+    padding: 10px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    gap: 15px;
+    z-index: 1000;
+}
+
+/* Celestial Galaxy */
+#galaxy {
+    background: radial-gradient(circle at center, #1a0b2e 0%, #0d0115 100%);
+    color: white;
+}
+
+#galaxy-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.galaxy-header {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.pink-glow {
+    text-shadow: 0 0 15px var(--primary), 0 0 30px var(--primary);
+}
+
+#wish-orb-container {
+    position: relative;
+    width: 100%;
+    height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    z-index: 5;
+}
+
+.wish-orb {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--accent), var(--primary));
+    box-shadow: 0 0 20px var(--primary-glow);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    animation: float-orb 4s infinite ease-in-out;
+}
+
+@keyframes float-orb {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-20px) scale(1.1); }
+}
+
+.wish-orb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 40px var(--primary);
+}
+
+#wish-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10000; /* Above preloader and everything else */
+    max-width: 400px;
+    width: 90%;
+    padding: 3rem;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+/* Remove Gift Box styles */
+.gift-container, .gift-box, .reasons-grid { display: none !important; }
+
+
+/* Confetti Bits */
+.confetti-bit {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    z-index: 100;
+}
+
+
+/* Typewriter */
+.typewriter-text {
+    font-size: 1.5rem;
+    max-width: 800px;
+    line-height: 1.6;
+    margin: 2rem 0;
+}
+
+/* Balloons */
+.balloon {
+    position: absolute;
+    width: 60px;
+    height: 75px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    z-index: 5;
+    opacity: 0.8;
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    left: 28px;
+    width: 2px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+#balloon-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Final Surprise Refinement */
+.final-card {
+    position: relative;
+    z-index: 10;
+}
+
+.big-wish {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    color: var(--primary);
+    text-shadow: 0 0 20px var(--primary-glow);
+}
+
+@media (max-width: 768px) {
+    .big-wish { font-size: 3rem; }
+}
+
+@media (max-width: 480px) {
+    .glass-card { padding: 1.5rem; }
+}

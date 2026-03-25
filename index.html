@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Versha! 🎉</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <!-- GSAP & Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+    <!-- TypeIt Library -->
+    <script src="https://unpkg.com/typeit@8.7.0/dist/index.umd.js"></script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-mode">
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="heart-container">
+                <svg class="heart" viewBox="0 0 32 29.6">
+                    <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+                    c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+                </svg>
+            </div>
+            <p>Gathering happiness...</p>
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://www.chosic.com/wp-content/uploads/2021/04/Happy-Birthday-Original-Version.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-toggle" class="glass-btn floating-btn">
+        <span class="icon">🔇</span>
+    </button>
+
+    <!-- Navigation Dots -->
+    <nav class="nav-dots">
+        <a href="#landing" class="dot active" title="Welcome"></a>
+        <a href="#wish" class="dot" title="Birthday Wish"></a>
+        <a href="#galaxy" class="dot" title="Wish Galaxy"></a>
+        <a href="#message" class="dot" title="Special Message"></a>
+        <a href="#surprise" class="dot" title="Final Surprise"></a>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Section 1: Landing Page -->
+        <section id="landing" class="full-screen">
+            <div class="stars-container"></div>
+            <div class="glass-card main-card">
+                <h1 class="sparkle-text">Happy Birthday <span class="name">Versha</span> 🎉</h1>
+                <p class="subtitle">From Tania Kumari ❤️</p>
+                <div class="btn-group">
+                    <button id="enter-btn" class="glow-btn">Enter Surprise</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Birthday Wish -->
+        <section id="wish" class="full-screen">
+            <div class="floating-elements" id="hearts-layer"></div>
+            <div class="wish-container">
+                <h2 class="title">A Heartfelt Wish...</h2>
+                <div id="wish-typing" class="typewriter-text glass-card"></div>
+                <button class="next-btn glass-btn" onclick="scrollToSection('galaxy')">Enter the Galaxy 🌌</button>
+            </div>
+        </section>
+
+        <!-- Section 3: Celestial Wish Galaxy (Highly Impactful) -->
+        <section id="galaxy" class="full-screen">
+            <canvas id="galaxy-canvas"></canvas>
+            <div class="galaxy-header">
+                <h2 class="title pink-glow">The Galaxy of Wishes ✨</h2>
+                <p>Click the floating stars to reveal birthday wishes...</p>
+            </div>
+            <div id="wish-orb-container"></div>
+            
+            <!-- Wish Card Modal -->
+            <div id="wish-modal" class="glass-card hidden">
+                <span class="close-modal">&times;</span>
+                <div id="modal-content"></div>
+            </div>
+
+            <button class="next-btn glass-btn" onclick="scrollToSection('message')">Something Special... ❤️</button>
+        </section>
+
+        <!-- Section 4: Special Message -->
+        <section id="message" class="full-screen">
+            <canvas id="nebula-bg"></canvas>
+            <div class="message-container glass-card">
+                <h2>Dear Versha,</h2>
+                <p id="long-message">
+                    Words aren't enough to express how much you mean to me. On your special day, 
+                    I want you to know that you are the most amazing friend anyone could ever ask for. 
+                    May your 28th of March be as beautiful as your smile!
+                </p>
+                <button id="surprise-trigger" class="glow-btn">Click for Final Surprise 🎁</button>
+            </div>
+        </section>
+
+        <!-- Section 5: Final Surprise -->
+        <section id="surprise" class="full-screen">
+            <canvas id="fireworks-canvas"></canvas>
+            <div id="balloon-container"></div>
+            <div class="final-card glass-card">
+                <h1 class="big-wish">HBD VERSHA! 🎂</h1>
+                <p>Wishing you a year full of joy, love, and success.</p>
+                <div id="confetti-holder"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Theme Toggle -->
+    <div class="theme-switch" id="theme-btn">
+        <span class="sun">☀️</span>
+        <span class="moon">🌙</span>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="hidden">
+        <span class="close-btn">&times;</span>
+        <img class="lightbox-img" src="" alt="Zoomed view">
+    </div>
+
+    <!-- JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
